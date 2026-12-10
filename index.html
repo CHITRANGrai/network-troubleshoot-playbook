@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Connectivity Troubleshoot Playbook</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">IT Support Demo</p>
+      <h1>Network / Connectivity Troubleshoot Playbook</h1>
+      <p class="lede">Documented LAN/Wi‑Fi checks plus a symptom → next-check guided tool for first-line support.</p>
+    </header>
+
+    <section class="layout">
+      <article class="panel">
+        <h2>Guided symptom checker</h2>
+        <div id="wizard"></div>
+      </article>
+      <article class="panel">
+        <h2>Standard playbook</h2>
+        <ol class="steps">
+          <li><strong>Confirm scope:</strong> one user, one floor, or whole office?</li>
+          <li><strong>Check basics:</strong> airplane mode off, Wi‑Fi connected to corporate SSID, Ethernet link light on.</li>
+          <li><strong>IP status:</strong> does the device have an IP? (`ipconfig` / `ip a`). APIPA 169.254.x.x means DHCP failed.</li>
+          <li><strong>Gateway ping:</strong> ping default gateway. Fail → local LAN/switch/cable issue.</li>
+          <li><strong>DNS check:</strong> browse by IP vs hostname. Hostname fails → DNS.</li>
+          <li><strong>Internet path:</strong> ping 8.8.8.8 / 1.1.1.1. Works but sites fail → DNS or proxy.</li>
+          <li><strong>Wi‑Fi specifics:</strong> forget/rejoin SSID, move closer to AP, check captive portal, compare 2.4 vs 5 GHz.</li>
+          <li><strong>Escalate:</strong> capture screenshot, ticket with room/AP name, time, and failed step number.</li>
+        </ol>
+        <h3>Quick commands</h3>
+        <pre>Windows: ipconfig /all
+Windows: ping gateway
+Windows: nslookup company.com
+Linux: ip a && ip route
+Linux: ping -c 4 gateway
+Linux: nmcli device wifi</pre>
+      </article>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
