@@ -103,25 +103,35 @@ const nodes = {
   },
 };
 
-function render(nodeKey = "start") {
+const trail = [];
+
+function crumbs() {
+  if (!trail.length) return "";
+  return `<div class="crumbs">${trail.map((step) => `<span>${step}</span>`).join("")}</div>`;
+}
+
+function render(nodeKey = "start", choiceLabel) {
+  if (nodeKey === "start") trail.length = 0;
+  else if (choiceLabel) trail.push(choiceLabel);
   const node = nodes[nodeKey];
   const el = document.getElementById("wizard");
   if (node.result) {
-    el.innerHTML = `<div class="result"><p class="q">Recommended next checks</p><p>${node.result}</p><p class="meta">Document these steps in the ticket.</p><button class="secondary" data-restart="1">Start over</button></div>`;
+    el.innerHTML = `${crumbs()}<div class="result"><p class="q">Recommended next checks</p><p>${node.result}</p><p class="meta">Document these steps in the ticket.</p><button class="secondary" data-restart="1">Start over</button></div>`;
     return;
   }
-  el.innerHTML = `<p class="q">${node.q}</p><div class="choices">${node.choices
+  el.innerHTML = `${crumbs()}<p class="q">${node.q}</p><div class="choices">${node.choices
     .map((c, i) => `<button data-i="${i}">${c.label}</button>`)
     .join("")}</div>`;
   el.querySelectorAll("button[data-i]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const choice = node.choices[Number(btn.dataset.i)];
       if (choice.result) {
-        el.innerHTML = `<div class="result"><p class="q">Recommended next checks</p><p>${choice.result}</p><p class="meta">Document these steps in the ticket.</p><button class="secondary" data-restart="1">Start over</button></div>`;
+        if (choice.label) trail.push(choice.label);
+        el.innerHTML = `${crumbs()}<div class="result"><p class="q">Recommended next checks</p><p>${choice.result}</p><p class="meta">Document these steps in the ticket.</p><button class="secondary" data-restart="1">Start over</button></div>`;
         el.querySelector("[data-restart]").onclick = () => render("start");
         return;
       }
-      render(choice.next);
+      render(choice.next, choice.label);
     });
   });
 }
